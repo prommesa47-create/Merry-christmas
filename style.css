@@ -1,0 +1,35 @@
+*{box-sizing:border-box}body{margin:0;background:#F8DDE8;color:#7d3f5a;font:500 1.35rem/1.45 Caveat,cursive;overflow-x:hidden}
+h1,h2{font-family:Parisienne,cursive;font-weight:400;color:#a9577a;margin:.2em 0;line-height:1.15}h1{font-size:clamp(2.8rem,9vw,5.5rem)}h2{font-size:clamp(2.3rem,7vw,3.8rem)}
+.scene{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 16px 40px;animation:in .9s ease;
+background:repeating-linear-gradient(0deg,#e9a6c122 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,#e9a6c122 0 22px,transparent 22px 44px),#F8DDE8}
+.glow{background:radial-gradient(circle,#FFF8F5,#F4C2D7 60%,#E9A6C1)}
+@keyframes in{from{opacity:0;transform:scale(1.04)}}
+button{font:700 1.45rem Caveat,cursive;cursor:pointer;color:#7d3f5a}button:focus-visible{outline:3px solid #7d3f5a;outline-offset:3px}
+.btn{background:#B96F8D;color:#FFF8F5;border:2px dashed #FFF8F5;border-radius:40px;padding:10px 30px;box-shadow:0 0 0 5px #B96F8D,0 10px 24px #b96f8d66;margin-top:24px;z-index:2;animation:beat 2s infinite}
+@keyframes beat{50%{transform:scale(1.05)}}
+.lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:3px solid #B96F8D}
+.lights i{width:13px;height:20px;border-radius:50%;background:#fff3b0;box-shadow:0 0 14px 4px #ffe58a;animation:tw 1.4s infinite alternate}.lights i:nth-child(odd){background:#fff;box-shadow:0 0 14px 4px #fff;animation-delay:.7s}
+@keyframes tw{to{opacity:.35}}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:5;color:#d97fa6;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.deco{position:absolute;font-size:2.4rem;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(14deg) translateY(-8px)}}
+.pol{background:#FFF8F5;padding:8px 8px 6px;margin:0;box-shadow:0 8px 20px #7d3f5a40;transform:rotate(var(--r));position:relative;animation:pop .8s backwards}
+.pol:before{content:"";position:absolute;top:-10px;left:30%;width:40%;height:20px;background:#E9A6C1aa;z-index:1}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}@keyframes pop{from{opacity:0;translate:0 30px}}
+.side{position:absolute;width:clamp(88px,18vw,210px)}
+.gift{background:none;border:0;width:200px;padding:0;position:relative;margin:30px 0}.gift svg{width:100%;overflow:visible;animation:wig 2s infinite}
+@keyframes wig{85%{rotate:0deg}90%{rotate:-5deg}95%{rotate:5deg}}
+.lid{transition:.8s}.open .lid{transform:translate(35px,-75px) rotate(28deg)}.open svg{animation:none}
+.paper{background:#FFF8F5 repeating-linear-gradient(transparent 0 31px,#e9a6c155 31px 32px);max-width:600px;padding:28px;white-space:pre-line;line-height:32px;box-shadow:0 12px 36px #7d3f5a44;border:10px solid #F4C2D7;position:relative;z-index:2}
+.row{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:1000px;margin-top:20px}.row .pol{width:min(280px,82vw)}
+.gifts .gift{width:130px;margin:10px}
+.modal{position:fixed;inset:0;background:#7d3f5a99;display:grid;place-items:center;z-index:20;padding:20px}.card{background:#FFF8F5;padding:24px;border-radius:12px;width:min(360px,100%);max-height:90vh;overflow:auto;animation:pop .5s}.card img{width:100%;max-height:45vh;object-fit:contain}
+.lilies{display:flex;justify-content:center;align-items:flex-end;margin:10px 0;width:min(520px,100%)}.lilies svg{width:45%;margin:0 -5%}
+.field{position:absolute;inset:0;overflow:hidden;pointer-events:none}.field svg{position:absolute;width:clamp(90px,17vw,190px)}
+.petal{transform-origin:100px 100px;transform:rotate(var(--a)) scale(.22,.5);transition:transform 2.6s cubic-bezier(.3,.8,.3,1) var(--d)}.bloom .petal{transform:rotate(var(--a)) scale(1)}
+.heart{opacity:0;transition:opacity 1s 2s}.bloom .heart{opacity:1}.late{animation:pop 1.8s backwards}
+.song{background:#FFF8F5;border-radius:16px 4px;padding:14px;width:230px;box-shadow:0 8px 24px #7d3f5a33}.song img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.viz{display:flex;gap:4px;height:28px;justify-content:center;align-items:flex-end;margin:8px}.viz i{width:6px;height:5px;background:#B96F8D}.on .viz i{animation:eq .6s infinite alternate}@keyframes eq{to{height:28px}}
+.song .btn{animation:none;margin:6px}
+@media(max-width:700px){.side.low{display:none}.welcome{padding-top:170px;padding-bottom:170px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
